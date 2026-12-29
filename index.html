@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Xinrui Li, physics undergraduate at Caltech. Computational physics, quantum many-body systems and physics problems.">
+  <title>Xinrui Li</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -16 32 32'%3E%3Cg stroke='%232f56a4' stroke-width='1.7' fill='none'%3E%3Cellipse rx='14' ry='6'/%3E%3Cellipse rx='14' ry='6' transform='rotate(60)'/%3E%3Cellipse rx='14' ry='6' transform='rotate(-60)'/%3E%3C/g%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fbfaf6;
+      --title: #151719;
+      --ink: #292929;
+      --blue: #244f9a;
+      --art: #16469f;
+      --muted: #62666b;
+      --line: #ccd3e0;
+      --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 19px/1.56 Charter, "Bitstream Charter", "Sitka Text", Georgia, serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: #dce7ff; color: #101e37; }
+    main {
+      width: min(970px, 87%);
+      margin: auto;
+      padding: clamp(64px, 11vh, 130px) 0;
+      display: grid;
+      grid-template-columns: 3fr 5.8fr;
+      column-gap: 10%;
+      align-items: start;
+    }
+    h1, h2, p, ul { margin: 0; }
+    h1, h2 { color: var(--title); text-wrap: balance; }
+    h1 {
+      font: 500 clamp(46px, 4.4vw, 60px)/1.1 Georgia, "Times New Roman", serif;
+      letter-spacing: -.055em;
+    }
+    h2 {
+      font: bold 26px/1.2 var(--sans);
+      letter-spacing: -.042em;
+      margin-bottom: .42em;
+    }
+    p { text-wrap: pretty; }
+    p + p { margin-top: .65em; }
+    section + section { margin-top: 2.05em; }
+    a, summary span {
+      color: var(--blue);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-decoration-color: color-mix(in srgb, currentColor 52%, transparent);
+      text-underline-offset: .16em;
+    }
+    a:hover, summary:hover span {
+      color: var(--title);
+      text-decoration-color: currentColor;
+    }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 5px;
+      border-radius: 2px;
+    }
+    button, summary { cursor: pointer; color: inherit; }
+    button {
+      padding: 0;
+      font: inherit;
+      border: 0;
+      background: none;
+    }
+    header {
+      text-align: center;
+      position: sticky;
+      top: clamp(56px, 13vh, 156px);
+      margin-top: 2vh;
+    }
+    #figure {
+      display: block;
+      width: 87%;
+      aspect-ratio: 1;
+      max-width: 265px;
+      margin: 0 auto 24px;
+      color: var(--art);
+      line-height: 0;
+      touch-action: manipulation;
+    }
+    #figure svg { width: 100%; height: auto; overflow: visible; }
+    nav {
+      margin-top: 21px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      font: 500 16px/1.4 var(--sans);
+    }
+    nav a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+    nav svg { width: 16px; height: 16px; fill: currentColor; }
+    .notes { list-style: none; padding: 0; }
+    .notes li { padding-left: 1.08em; position: relative; }
+    .notes li + li { margin-top: .42em; }
+    .notes li::before { content: "•"; position: absolute; left: .07em; }
+    summary { list-style: none; width: fit-content; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "";
+      display: inline-block;
+      width: .36em;
+      height: .36em;
+      border: solid var(--blue);
+      border-width: 0 1.5px 1.5px 0;
+      transform: translateY(-.2em) rotate(45deg);
+      margin-left: .55em;
+    }
+    details[open] summary::after { transform: translateY(-.04em) rotate(225deg); }
+    article {
+      border-left: 2px solid var(--line);
+      padding: 0 0 0 1em;
+      margin: 1em 0 1.35em;
+      font-size: .945em;
+    }
+    .patterns { text-align: center; margin: 1.2em 0; font: 14px/1.45 var(--sans); }
+    .chain { display: flex; gap: 14px; justify-content: center; align-items: center; }
+    .patterns button { width: 40px; height: 40px; font-size: 21px; color: var(--blue); }
+    .patterns button:hover { color: var(--title); }
+    .atom { width: 16px; height: 16px; border: 1.5px solid var(--blue); border-radius: 50%; }
+    .excited { background: var(--blue); }
+    output { color: var(--muted); }
+    @media (max-width: 760px) {
+      body { font-size: 18px; }
+      main { display: block; width: min(88%, 550px); padding: 48px 0 65px; }
+      header { position: static; display: flex; align-items: center; margin: 0 0 48px; text-align: left; gap: 7%; }
+      #figure { margin: 0; width: min(30%, 135px); flex-shrink: 0; }
+      h1 { font-size: clamp(35px, 9.5vw, 49px); }
+      nav { justify-content: flex-start; flex-wrap: wrap; gap: 7px 16px; font-size: 15px; margin-top: 11px; }
+      h2 { font-size: 24px; }
+      section + section { margin-top: 1.8em; }
+      .chain { gap: min(2.8vw, 14px); }
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --paper: #191a1e;
+        --title: #f9f7f2;
+        --ink: #e3e1dc;
+        --blue: #a6c5ff;
+        --art: #88adf7;
+        --muted: #bdc1ca;
+        --line: #435167;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <button id="figure" type="button" title="Draw another curve" aria-label="Draw another curve">
+        <svg viewBox="-150 -150 300 300" aria-hidden="true" fill="none" stroke="currentColor">
+          <g stroke-width="2">
+            <ellipse rx="140" ry="57"/>
+            <ellipse rx="140" ry="57" transform="rotate(60)"/>
+            <ellipse rx="140" ry="57" transform="rotate(120)"/>
+          </g>
+        </svg>
+      </button>
+      <div>
+        <h1>Xinrui Li</h1>
+        <nav aria-label="Profiles">
+          <a href="https://github.com/bobthelegend123">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.08.55-.17.55-.38v-1.49c-2.23.49-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.72-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.88.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.6 7.6 0 0 1 8 3.75c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.52.56.82 1.27.82 2.15 0 3.07-1.87 3.74-3.66 3.94.29.25.55.74.55 1.49v2.31c0 .21.14.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/li-xinrui-b7168420a">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill-rule="evenodd" d="M1.2 0h13.6A1.2 1.2 0 0 1 16 1.2v13.6a1.2 1.2 0 0 1-1.2 1.2H1.2A1.2 1.2 0 0 1 0 14.8V1.2A1.2 1.2 0 0 1 1.2 0Zm1.2 6.1v7.5h2.3V6.1H2.4Zm1.14-3.73a1.35 1.35 0 1 0 0 2.7 1.35 1.35 0 0 0 0-2.7Zm2.72 3.73v7.5h2.33V9.87c0-.98.19-1.94 1.41-1.94 1.21 0 1.23 1.12 1.23 2v3.67h2.34V9.47c0-2-.43-3.56-2.78-3.56-1.13 0-1.9.62-2.23 1.21h-.04V6.1Z"/></svg>
+            LinkedIn
+          </a>
+        </nav>
+      </div>
+    </header>
+    <div>
+      <section>
+        <h2>About me</h2>
+        <p>Hi! I’m a physics undergraduate at <a href="https://www.caltech.edu/">Caltech</a>. I’m interested in computational physics, especially quantum many-body systems.</p>
+      </section>
+      <section>
+        <h2>Research</h2>
+        <p>I study chains of Rydberg atoms. One puzzle I like is that an energy level can be there in the calculation and still be missing from the measured spectrum. What determines which transitions we can see?</p>
+        <p>I usually start with a chain small enough to diagonalise exactly, then add a few atoms and see which energy gaps shrink.</p>
+      </section>
+      <section>
+        <h2>Notes</h2>
+        <ul class="notes">
+          <li>
+            <details>
+              <summary><span>Why do Fibonacci numbers show up in a chain of atoms?</span></summary>
+              <article>
+                <p>Imagine five atoms in a row. Each can be in its ground state or excited. That gives us 2<sup>5</sup> = 32 possible patterns. In the ideal nearest-neighbour blockade model, two adjacent atoms can’t both be excited. How many patterns survive?</p>
+                <div class="patterns" hidden>
+                  <div class="chain" role="group" aria-label="Five atoms under blockade">
+                    <button type="button" aria-label="Previous pattern">←</button>
+                    <span class="atom"></span><span class="atom"></span><span class="atom"></span><span class="atom"></span><span class="atom"></span>
+                    <button type="button" aria-label="Next pattern">→</button>
+                  </div>
+                  <output aria-live="polite"></output>
+                </div>
+                <p>Call the number of allowed patterns for <i>n</i> atoms <i>D</i><sub>n</sub>. If the last atom is in its ground state, the first <i>n</i> − 1 atoms can form any allowed pattern. If it’s excited, its neighbour has to be in the ground state, leaving <i>n</i> − 2 atoms free.</p>
+                <p>So <i>D</i><sub>n</sub> = <i>D</i><sub>n−1</sub> + <i>D</i><sub>n−2</sub>. Starting with one pattern for an empty chain and two for a single atom gives 1, 2, 3, 5, 8, <strong>13</strong>. Those are the Fibonacci numbers.</p>
+              </article>
+            </details>
+          </li>
+          <li><a href="https://github.com/bobthelegend123/Molecular-Dynamics-#readme">Simulating a Lennard–Jones fluid in 3D</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Physics problems</h2>
+        <p>I was the chief organiser of the <a href="https://sgphysicsleague.org/archives/2025/">2025 Singapore Physics League</a>. I also ended up in one of the <a href="https://finals.sgphysicsleague.org/archives/2025/">finals problems</a>. How much does my apparent weight change as I ride the Singapore Flyer?</p>
+      </section>
+    </div>
+  </main>
+  <script>
+    // Each curve is a family of paths made by adding two circular motions.
+    const figure = document.querySelector('#figure');
+    const drawing = figure.querySelector('svg');
+    const shapes = [[2, -1, .78, .18], [3, -2, .72, .24], [4, 1, .5, .24], [5, -2, .65, .28]];
+    let shape = 0;
+    function draw() {
+      const [p, q, ratio, twist] = shapes[shape];
+      const paths = [];
+      const turns = 52;
+      for (let i = 0; i < turns; i++) {
+        const u = i / (turns - 1) - .5;
+        const a = (1 + u * .65) * 145 / (1 + ratio);
+        const b = (ratio - u * .65) * 145 / (1 + ratio);
+        const points = [];
+        for (let j = 0; j < 600; j++) {
+          const t = 2 * Math.PI * j / 600;
+          const x = a * Math.sin(p * t) + b * Math.sin(q * t);
+          const y = -a * Math.cos(p * t) - b * Math.cos(q * t);
+          points.push(x.toFixed(2) + ',' + y.toFixed(2));
+        }
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', 'M' + points.join(' ') + 'Z');
+        path.setAttribute('transform', 'rotate(' + (u * twist * 180 - 12) + ')');
+        path.setAttribute('stroke-width', '.85');
+        path.setAttribute('opacity', '.88');
+        paths.push(path);
+      }
+      drawing.replaceChildren(...paths);
+      const { x, y, width, height } = drawing.getBBox();
+      const size = Math.max(width, height) + 6;
+      drawing.setAttribute('viewBox', [x + (width - size) / 2, y + (height - size) / 2, size, size].join(' '));
+    }
+    draw();
+    figure.addEventListener('click', () => {
+      shape = (shape + 1) % shapes.length;
+      draw();
+    });
+
+    // Filter out bit strings with two adjacent ones.
+    const patterns = document.querySelector('.patterns');
+    const atoms = patterns.querySelectorAll('.atom');
+    const [previous, next] = patterns.querySelectorAll('button');
+    const allowed = Array.from({ length: 2 ** atoms.length }, (_, i) => i)
+      .filter(n => !(n & (n >> 1)));
+    let current = allowed.indexOf(10);
+    function showPattern(offset) {
+      current = (current + offset + allowed.length) % allowed.length;
+      const excited = [];
+      atoms.forEach((atom, i) => {
+        const on = Boolean(allowed[current] & (1 << (atoms.length - 1 - i)));
+        atom.classList.toggle('excited', on);
+        if (on) excited.push(i + 1);
+      });
+      patterns.querySelector('output').textContent =
+        'Pattern ' + (current + 1) + ' of ' + allowed.length + ' · ' +
+        (excited.length ? (excited.length === 1 ? 'Atom ' : 'Atoms ') + excited.join(', ') + ' excited' : 'All in the ground state');
+    }
+    previous.addEventListener('click', () => showPattern(-1));
+    next.addEventListener('click', () => showPattern(1));
+    showPattern(0);
+    patterns.hidden = false;
+  </script>
+</body>
+</html>
